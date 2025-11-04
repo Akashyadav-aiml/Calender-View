@@ -6,8 +6,7 @@ import { EventModal } from './EventModal';
 import { Button } from '@/components/primitives/Button';
 import { useCalendar } from '@/hooks/useCalendar';
 import { useEventManager } from '@/hooks/useEventManager';
-import { getMonthName, getYear, formatDate } from '@/utils/date.utils';
-import clsx from 'clsx';
+import { getMonthName, getYear } from '@/utils/date.utils';
 
 export const CalendarView: React.FC<CalendarViewProps> = ({
   events: initialEvents,
