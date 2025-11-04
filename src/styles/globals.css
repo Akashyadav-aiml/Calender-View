@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #fef2f2 0%, #fce7eb 50%, #f9d5da 100%);
+  min-height: 100vh;
+}
+
+/* 3D Transform utilities */
+.transform-3d {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Glassmorphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(185, 28, 28, 0.15);
+}
+
+/* Maroon gradient backgrounds */
+.gradient-maroon {
+  background: linear-gradient(135deg, #b8154b 0%, #d91f5e 50%, #e94370 100%);
+}
+
+.gradient-maroon-soft {
+  background: linear-gradient(135deg, #fce7eb 0%, #f7a8ba 50%, #f27494 100%);
+}
+
+/* 3D Card effect */
+.card-3d {
+  transform: translateZ(0);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-3d:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(185, 28, 28, 0.3);
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Focus visible styles for accessibility */
+*:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.1);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #b91c1c;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px rgba(185, 28, 28, 0.1);
+}
+
+/* 3D Button effects */
+button {
+  transform-style: preserve-3d;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+button:active {
+  transform: scale(0.95) translateZ(-10px);
+}
+
+/* Floating animation for elements */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Text gradient */
+.text-gradient-maroon {
+  background: linear-gradient(135deg, #b91c1c 0%, #e94370 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
